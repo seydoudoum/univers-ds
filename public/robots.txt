@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /panier
+Disallow: /commande
+Disallow: /mon-compte
+
+Sitemap: https://univers-ds.ml/sitemap.xml
