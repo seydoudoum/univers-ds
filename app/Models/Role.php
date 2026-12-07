@@ -3,24 +3,36 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Role extends Model
 {
-    protected $fillable = ['name', 'slug', 'description'];
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+    ];
 
-    public function permissions()
+    public function permissions(): BelongsToMany
     {
-        return $this->belongsToMany(Permission::class);
+        return $this->belongsToMany(
+            Permission::class,
+            'permission_role',
+            'role_id',
+            'permission_id'
+        );
     }
 
-    public function users()
+    public function users(): HasMany
     {
-        return $this->hasMany(User::class);
+        return $this->hasMany(User::class, 'role_id');
     }
 
-    // Vérifier si le rôle a une permission
-    public function hasPermission($permissionSlug)
+    public function hasPermission($permissionSlug): bool
     {
-        return $this->permissions()->where('slug', $permissionSlug)->exists();
+        return $this->permissions()
+            ->where('slug', $permissionSlug)
+            ->exists();
     }
 }

@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         
+        // ⚠️ LIGNE CRUCIALE POUR UPPCODER (proxy HTTPS)
+        $middleware->trustProxies(at: '*');
+
         // 1. Alias pour le middleware admin
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,

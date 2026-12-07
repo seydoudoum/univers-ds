@@ -10,10 +10,12 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        // Si l'utilisateur n'est pas connecté OU n'est pas admin
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            // On le redirige vers la page de connexion admin
-            return redirect()->route('admin.login')->with('error', 'Accès refusé. Veuillez vous connecter en tant qu\'administrateur.');
+        if (!Auth::check()) {
+            return redirect()->route('admin.login');
+        }
+
+        if (!Auth::user()->is_admin) {
+            abort(403, 'Accès réservé aux administrateurs.');
         }
 
         return $next($request);

@@ -6,33 +6,24 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Slide;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class StorefrontController extends Controller
 {
     public function home()
     {
-        // Catégories populaires (avec cache)
-        $categories = Cache::remember('home_categories', 3600, function () {
-            return Category::where('is_popular', true)->take(6)->get();
-        });
+        // Catégories populaires (sans cache pour éviter l'erreur de sérialisation)
+        $categories = Category::where('is_popular', true)->take(6)->get();
 
-        // Nouveautés (avec cache)
-        $products = Cache::remember('home_products', 3600, function () {
-            return Product::latest()->take(4)->get();
-        });
+        // Nouveautés
+        $products = Product::latest()->take(4)->get();
 
-        // Meilleures ventes (avec cache)
-        $popularProducts = Cache::remember('home_popular', 3600, function () {
-            return Product::orderBy('sales_count', 'desc')->take(4)->get();
-        });
+        // Meilleures ventes
+        $popularProducts = Product::orderBy('sales_count', 'desc')->take(4)->get();
 
-        // Produits en promotion (avec cache)
-        $promoProducts = Cache::remember('home_promos', 3600, function () {
-            return Product::where('is_promo', true)->whereNotNull('promo_price')->take(8)->get();
-        });
+        // Produits en promotion
+        $promoProducts = Product::where('is_promo', true)->whereNotNull('promo_price')->take(8)->get();
 
-        // Slides du carrousel (SANS CACHE pour éviter les erreurs)
+        // Slides du carrousel
         $slides = Slide::orderBy('order')->get();
 
         return view('store.home', compact('categories', 'products', 'popularProducts', 'promoProducts', 'slides'));
@@ -40,9 +31,7 @@ class StorefrontController extends Controller
 
     public function products(Request $request)
     {
-        $categories = Cache::remember('all_categories', 3600, function () {
-            return Category::all();
-        });
+        $categories = Category::all();
         
         $query = Product::query();
 
@@ -75,12 +64,10 @@ class StorefrontController extends Controller
     {
         $product->load('images');
         
-        $relatedProducts = Cache::remember('related_products_' . $product->id, 3600, function () use ($product) {
-            return Product::where('category_id', $product->category_id)
-                ->where('id', '!=', $product->id)
-                ->take(4)
-                ->get();
-        });
+        $relatedProducts = Product::where('category_id', $product->category_id)
+            ->where('id', '!=', $product->id)
+            ->take(4)
+            ->get();
 
         return view('store.show', compact('product', 'relatedProducts'));
     }

@@ -15,7 +15,7 @@ class CheckPermission
         }
 
         if (!Auth::user()->hasPermission($permission)) {
-            abort(403, 'Vous n\'avez pas la permission d\'accéder à cette page.');
+            abort(403, 'Vous ne disposez pas de la permission nécessaire.');
         }
 
         return $next($request);

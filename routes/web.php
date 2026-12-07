@@ -15,8 +15,14 @@ use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\TrackOrderController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactController;
 
 // --- ROUTES PUBLIQUES ---
+Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 Route::get('/', [StorefrontController::class, 'home'])->name('home');
 Route::get('/produits', [StorefrontController::class, 'products'])->name('products.index');
 Route::get('/produit/{product:slug}', [StorefrontController::class, 'show'])->name('products.show');
@@ -82,7 +88,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('/clients/{user}/role', [AdminCustomerController::class, 'updateRole'])->name('customers.updateRole')->middleware('permission:manage_settings');
 
         // --- RÔLES ---
-        Route::resource('roles', AdminRoleController::class)->middleware('permission:manage_settings');
+        Route::resource('roles', AdminRoleController::class)
+            ->except(['show'])
+            ->middleware('permission:manage_settings');
 
         // --- CARROUSEL (SLIDES) SANS LA MÉTHODE SHOW ---
         Route::resource('slides', AdminSlideController::class)->except(['show'])->middleware('permission:manage_settings');
