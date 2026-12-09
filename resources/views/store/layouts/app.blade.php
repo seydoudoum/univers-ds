@@ -113,7 +113,7 @@
         }
     </style>
 
-    <!-- Google tag (gtag.js) - NOUVEL ID -->
+    <!-- Google tag (gtag.js) - CODE MANUEL -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1N6FFMKEP0"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
