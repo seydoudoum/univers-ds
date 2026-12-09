@@ -113,13 +113,13 @@
         }
     </style>
 
-    <!-- Google tag (gtag.js) - CODE MANUEL -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-69XN58L6CY"></script>
+    <!-- Google tag (gtag.js) - NOUVEL ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1N6FFMKEP0"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-69XN58L6CY');
+      gtag('config', 'G-1N6FFMKEP0');
     </script>
 </head>
 <body>
