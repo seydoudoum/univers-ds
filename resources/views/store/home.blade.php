@@ -39,9 +39,9 @@
     <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
 </div>
 
-<!-- BANNIÈRE PROMOTIONS ANIMÉE (FOND ROUGE) -->
+<!-- BANNIÈRE PROMOTIONS ANIMÉE (FORCÉE EN ROUGE) -->
 @if($promoProducts->count() > 0)
-<section class="py-4 bg-brand-red">
+<section class="py-4" style="background-color: #DC2626;">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between mb-3">
             <h3 class="fw-bold text-white mb-0"><i class="fas fa-fire text-warning me-2"></i> Promotions du Moment</h3>
@@ -51,7 +51,7 @@
         <div class="promo-scroll-wrapper">
             <div class="promo-scroll-track">
                 @foreach($promoProducts as $product)
-                    <div class="promo-card">
+                    <div class="promo-card" style="background: #111; border: 1px solid #333;">
                         <a href="{{ route('products.show', $product->slug) }}" class="text-decoration-none">
                             <div class="promo-image">
                                 @if($product->image)
@@ -63,12 +63,12 @@
                             <div class="p-3">
                                 <h6 class="fw-bold text-white mb-1 text-truncate">{{ $product->name }}</h6>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="text-white fw-bold">{{ number_format($product->promo_price, 0, ',', ' ') }} F</span>
+                                    <span class="text-warning fw-bold">{{ number_format($product->promo_price, 0, ',', ' ') }} F</span>
                                     <small class="text-white-50 text-decoration-line-through">{{ number_format($product->price, 0, ',', ' ') }} F</small>
                                 </div>
                                 <form action="{{ route('cart.store', $product) }}" method="POST" class="mt-2">
                                     @csrf
-                                    <button type="submit" class="btn btn-sm btn-dark w-100 fw-bold">
+                                    <button type="submit" class="btn btn-sm btn-warning w-100 fw-bold">
                                         <i class="fas fa-cart-plus me-1"></i> Ajouter
                                     </button>
                                 </form>
