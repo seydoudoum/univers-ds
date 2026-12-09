@@ -82,36 +82,36 @@
 </section>
 @endif
 
-<!-- BANNIÈRES DE CONFIANCE (COMPACTE) -->
+<!-- BANNIÈRES DE CONFIANCE (4 COLONNES SUR MOBILE) -->
 <section class="py-3 bg-white border-bottom">
     <div class="container">
         <div class="row text-center g-2">
-            <div class="col-6 col-md-3">
-                <div class="trust-item">
-                    <i class="fas fa-truck text-brand-green fs-4 mb-1"></i>
-                    <h6 class="fw-bold mb-0 small">Livraison Rapide</h6>
-                    <small class="text-muted" style="font-size: 0.7rem;">Partout au Mali</small>
+            <div class="col-3">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-truck text-brand-green" style="font-size: 1.5rem;"></i>
+                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Livraison</h6>
+                    <small class="text-muted" style="font-size: 0.6rem;">Partout au Mali</small>
                 </div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="trust-item">
-                    <i class="fas fa-shield-alt text-brand-green fs-4 mb-1"></i>
-                    <h6 class="fw-bold mb-0 small">Paiement Sécurisé</h6>
-                    <small class="text-muted" style="font-size: 0.7rem;">À la livraison ou mobile</small>
+            <div class="col-3">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-shield-alt text-brand-green" style="font-size: 1.5rem;"></i>
+                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Paiement</h6>
+                    <small class="text-muted" style="font-size: 0.6rem;">Sécurisé</small>
                 </div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="trust-item">
-                    <i class="fas fa-headset text-brand-green fs-4 mb-1"></i>
-                    <h6 class="fw-bold mb-0 small">Support 7j/7</h6>
-                    <small class="text-muted" style="font-size: 0.7rem;">Téléphone et WhatsApp</small>
+            <div class="col-3">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-headset text-brand-green" style="font-size: 1.5rem;"></i>
+                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Support</h6>
+                    <small class="text-muted" style="font-size: 0.6rem;">7j/7</small>
                 </div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="trust-item">
-                    <i class="fas fa-undo text-brand-green fs-4 mb-1"></i>
-                    <h6 class="fw-bold mb-0 small">Satisfait ou Remboursé</h6>
-                    <small class="text-muted" style="font-size: 0.7rem;">Sous 7 jours</small>
+            <div class="col-3">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-undo text-brand-green" style="font-size: 1.5rem;"></i>
+                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Remboursé</h6>
+                    <small class="text-muted" style="font-size: 0.6rem;">Sous 7 jours</small>
                 </div>
             </div>
         </div>
@@ -162,7 +162,7 @@
         </div>
         <div class="row g-4">
             @forelse($products as $product)
-                <div class="col-12 col-sm-6 col-lg-3">
+                <div class="col-6 col-md-4 col-lg-3">
                     <div class="card h-100 border-0 shadow-sm product-card-pro">
                         <div class="product-image-box position-relative">
                             <a href="{{ route('products.show', $product->slug) }}" class="text-decoration-none">
@@ -215,7 +215,7 @@
         </div>
         <div class="row g-4">
             @forelse($popularProducts as $product)
-                <div class="col-12 col-sm-6 col-lg-3">
+                <div class="col-6 col-md-4 col-lg-3">
                     <div class="card h-100 border-0 shadow-sm product-card-pro">
                         <div class="product-image-box position-relative">
                             <a href="{{ route('products.show', $product->slug) }}" class="text-decoration-none">
