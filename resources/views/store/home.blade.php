@@ -82,37 +82,29 @@
 </section>
 @endif
 
-<!-- BANNIÈRES DE CONFIANCE (4 COLONNES SUR MOBILE) -->
-<section class="py-3 bg-white border-bottom">
+<!-- BANNIÈRES DE CONFIANCE (FORCÉE EN LIGNE - 4 COLONNES) -->
+<section class="py-2 bg-white border-bottom">
     <div class="container">
-        <div class="row text-center g-2">
-            <div class="col-3">
-                <div class="d-flex flex-column align-items-center">
-                    <i class="fas fa-truck text-brand-green" style="font-size: 1.5rem;"></i>
-                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Livraison</h6>
-                    <small class="text-muted" style="font-size: 0.6rem;">Partout au Mali</small>
-                </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 5px;">
+            <div style="flex: 1; text-align: center;">
+                <i class="fas fa-truck text-brand-green" style="font-size: 1.3rem;"></i>
+                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Livraison</div>
+                <div style="font-size: 0.55rem; color: #666;">Partout au Mali</div>
             </div>
-            <div class="col-3">
-                <div class="d-flex flex-column align-items-center">
-                    <i class="fas fa-shield-alt text-brand-green" style="font-size: 1.5rem;"></i>
-                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Paiement</h6>
-                    <small class="text-muted" style="font-size: 0.6rem;">Sécurisé</small>
-                </div>
+            <div style="flex: 1; text-align: center;">
+                <i class="fas fa-shield-alt text-brand-green" style="font-size: 1.3rem;"></i>
+                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Paiement</div>
+                <div style="font-size: 0.55rem; color: #666;">Sécurisé</div>
             </div>
-            <div class="col-3">
-                <div class="d-flex flex-column align-items-center">
-                    <i class="fas fa-headset text-brand-green" style="font-size: 1.5rem;"></i>
-                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Support</h6>
-                    <small class="text-muted" style="font-size: 0.6rem;">7j/7</small>
-                </div>
+            <div style="flex: 1; text-align: center;">
+                <i class="fas fa-headset text-brand-green" style="font-size: 1.3rem;"></i>
+                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Support</div>
+                <div style="font-size: 0.55rem; color: #666;">7j/7</div>
             </div>
-            <div class="col-3">
-                <div class="d-flex flex-column align-items-center">
-                    <i class="fas fa-undo text-brand-green" style="font-size: 1.5rem;"></i>
-                    <h6 class="fw-bold mb-0 mt-1" style="font-size: 0.7rem;">Remboursé</h6>
-                    <small class="text-muted" style="font-size: 0.6rem;">Sous 7 jours</small>
-                </div>
+            <div style="flex: 1; text-align: center;">
+                <i class="fas fa-undo text-brand-green" style="font-size: 1.3rem;"></i>
+                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Remboursé</div>
+                <div style="font-size: 0.55rem; color: #666;">Sous 7 jours</div>
             </div>
         </div>
     </div>
