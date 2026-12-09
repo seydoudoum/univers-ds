@@ -57,25 +57,45 @@
         </div>
     </div>
 
-    <!-- Menu mobile (offcanvas) -->
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
-        <div class="offcanvas-header border-bottom">
+    <!-- Menu mobile (offcanvas) PROFESSIONNEL -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" style="width: 300px;">
+        <div class="offcanvas-header border-bottom bg-light">
             <a href="{{ route('home') }}" class="text-decoration-none">
-                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 60px; object-fit: contain;">
+                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 50px; object-fit: contain;">
             </a>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
-        <div class="offcanvas-body p-4">
-            <ul class="list-unstyled">
-                <li class="mb-4"><a href="{{ route('home') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Accueil</a></li>
-                <li class="mb-4"><a href="{{ route('products.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Boutique</a></li>
-                <li class="mb-4"><a href="{{ route('track.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Suivi commande</a></li>
-                <li class="mb-4"><a href="#" class="text-decoration-none text-brand-black fw-bold fs-5">Contact</a></li>
-                @auth
-                    <li class="mb-4"><a href="{{ route('account.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Mon compte</a></li>
-                    <li class="mb-4"><a href="{{ route('wishlist.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Mes favoris</a></li>
-                @endauth
+        <div class="offcanvas-body p-0">
+            
+            <!-- Liens principaux -->
+            <ul class="list-unstyled mb-0">
+                <li><a href="{{ route('home') }}" class="d-block px-4 py-3 text-decoration-none text-brand-black fw-bold border-bottom">Accueil</a></li>
+                <li><a href="{{ route('products.index') }}" class="d-block px-4 py-3 text-decoration-none text-brand-black fw-bold border-bottom">Boutique</a></li>
+                <li><a href="{{ route('track.index') }}" class="d-block px-4 py-3 text-decoration-none text-brand-black fw-bold border-bottom">Suivi commande</a></li>
+                <li><a href="#" class="d-block px-4 py-3 text-decoration-none text-brand-black fw-bold border-bottom">Contact</a></li>
             </ul>
+
+            <!-- Catégories -->
+            <div class="px-4 py-3 bg-light border-bottom">
+                <h6 class="fw-bold text-muted small text-uppercase mb-3">Catégories</h6>
+                @foreach(\App\Models\Category::take(6)->get() as $cat)
+                    <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="d-block text-decoration-none text-brand-black mb-2">
+                        <i class="fas fa-chevron-right text-brand-red me-2" style="font-size: 0.7rem;"></i> {{ $cat->name }}
+                    </a>
+                @endforeach
+            </div>
+
+            <!-- Compte / Connexion -->
+            <div class="p-4">
+                @auth
+                    <a href="{{ route('account.index') }}" class="btn btn-outline-dark w-100 mb-2">Mon compte</a>
+                    <a href="{{ route('wishlist.index') }}" class="btn btn-outline-danger w-100 mb-2">Mes favoris</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-brand-red w-100 mb-2">Se connecter</a>
+                    <a href="{{ route('register') }}" class="btn btn-outline-dark w-100">S'inscrire</a>
+                @endauth
+            </div>
+
         </div>
     </div>
 </header>
