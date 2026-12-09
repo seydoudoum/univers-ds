@@ -18,8 +18,9 @@
             <i class="fas fa-bars fs-4"></i>
         </button>
 
-        <a href="{{ route('home') }}" class="text-decoration-none fs-3 fw-bold">
-            <span class="text-brand-black">UNIVERS</span> <span class="text-brand-red">DS</span>
+        <!-- LOGO IMAGE -->
+        <a href="{{ route('home') }}" class="text-decoration-none">
+            <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 50px;">
         </a>
 
         <nav class="d-none d-md-flex gap-4 fw-medium">
@@ -60,7 +61,7 @@
     <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title fw-bold">
-                <span class="text-brand-black">UNIVERS</span> <span class="text-brand-red">DS</span>
+                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 40px;">
             </h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
