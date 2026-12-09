@@ -7,21 +7,17 @@
 @section('og_description', 'Découvrez des milliers de produits à prix imbattables. Livraison rapide et sécurisée.')
 
 @section('content')
-<!-- CARROUSEL PRINCIPAL (HAUTEUR RÉDUITE + CADRAGE AJUSTÉ) -->
+<!-- CARROUSEL PRINCIPAL -->
 <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
     <div class="carousel-inner">
         @forelse($slides as $key => $slide)
             <div class="carousel-item {{ $key == 0 ? 'active' : '' }}" data-bs-interval="5000">
                 @if($slide->media_type == 'video')
-                    <video class="d-block w-100" autoplay muted loop style="height: 400px; object-fit: cover; object-position: center 60%;">
+                    <video class="d-block w-100" autoplay muted loop style="height: 400px; object-fit: cover;">
                         <source src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" type="video/mp4">
                     </video>
                 @else
-                    <!-- object-position: center 60% permet de descendre le cadrage pour voir les visages -->
-                    <img src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" 
-                         class="d-block w-100" 
-                         style="height: 400px; object-fit: cover; object-position: center 50%;" 
-                         alt="{{ $slide->title }}">
+                    <img src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" class="d-block w-100" style="height: 400px; object-fit: cover; object-position: center 50%;" alt="{{ $slide->title }}">
                 @endif
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100 caption-container" style="background: rgba(0,0,0,0.45); top: 0; left: 0; right: 0; bottom: 0;">
                     <h1 class="display-5 fw-bold mb-3 text-white">{{ $slide->title }}</h1>
@@ -86,29 +82,37 @@
 </section>
 @endif
 
-<!-- BANNIÈRES DE CONFIANCE -->
-<section class="py-4 bg-white border-bottom">
+<!-- BANNIÈRES DE CONFIANCE (COMPACTE) -->
+<section class="py-3 bg-white border-bottom">
     <div class="container">
-        <div class="row text-center">
-            <div class="col-md-3 mb-3 mb-md-0">
-                <i class="fas fa-truck fa-2x text-brand-green mb-2"></i>
-                <h6 class="fw-bold mb-1">Livraison Rapide</h6>
-                <small class="text-muted">Partout au Mali</small>
+        <div class="row text-center g-2">
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-truck text-brand-green fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Livraison Rapide</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">Partout au Mali</small>
+                </div>
             </div>
-            <div class="col-md-3 mb-3 mb-md-0">
-                <i class="fas fa-shield-alt fa-2x text-brand-green mb-2"></i>
-                <h6 class="fw-bold mb-1">Paiement Sécurisé</h6>
-                <small class="text-muted">À la livraison ou mobile</small>
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt text-brand-green fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Paiement Sécurisé</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">À la livraison ou mobile</small>
+                </div>
             </div>
-            <div class="col-md-3 mb-3 mb-md-0">
-                <i class="fas fa-headset fa-2x text-brand-green mb-2"></i>
-                <h6 class="fw-bold mb-1">Support 7j/7</h6>
-                <small class="text-muted">Par téléphone et WhatsApp</small>
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-headset text-brand-green fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Support 7j/7</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">Téléphone et WhatsApp</small>
+                </div>
             </div>
-            <div class="col-md-3">
-                <i class="fas fa-undo fa-2x text-brand-green mb-2"></i>
-                <h6 class="fw-bold mb-1">Satisfait ou Remboursé</h6>
-                <small class="text-muted">Sous 7 jours</small>
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-undo text-brand-green fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Satisfait ou Remboursé</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">Sous 7 jours</small>
+                </div>
             </div>
         </div>
     </div>

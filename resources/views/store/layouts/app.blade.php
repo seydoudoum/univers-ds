@@ -64,6 +64,25 @@
         .category-card:hover .category-icon { transform: scale(1.2) rotate(5deg); color: var(--brand-black) !important; }
         .category-icon { transition: all 0.3s ease; }
 
+        /* --- BANNIÈRES DE CONFIANCE COMPACTES --- */
+        .trust-item {
+            padding: 10px 5px;
+        }
+        .trust-item i {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .trust-item h6 {
+                font-size: 0.75rem !important;
+            }
+            .trust-item small {
+                font-size: 0.65rem !important;
+            }
+            .trust-item i {
+                font-size: 1.5rem !important;
+            }
+        }
+
         /* --- BOUTONS FLOTTANTS --- */
         .float-btn { position: fixed; width: 60px; height: 60px; right: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #FFF; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none; transition: all 0.3s ease; }
         .float-btn:hover { color: #FFF; transform: scale(1.1); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
