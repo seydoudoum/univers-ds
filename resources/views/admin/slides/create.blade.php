@@ -5,20 +5,36 @@
 @section('content')
 <div class="card stat-card">
     <div class="card-body p-4">
+
+        <!-- AFFICHAGE DES ERREURS DE VALIDATION -->
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <strong>Erreur :</strong>
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <form action="{{ route('admin.slides.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label fw-bold">Titre</label>
-                    <input type="text" name="title" class="form-control" value="{{ old('title') }}">
+                    <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}">
+                    @error('title') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 <div class="col-md-6">
                     <label class="form-label fw-bold">Sous-titre</label>
-                    <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle') }}">
+                    <input type="text" name="subtitle" class="form-control @error('subtitle') is-invalid @enderror" value="{{ old('subtitle') }}">
+                    @error('subtitle') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 <div class="col-12">
                     <label class="form-label fw-bold">Média (Image ou Vidéo MP4, max 10Mo)</label>
-                    <input type="file" name="media" class="form-control" required>
+                    <input type="file" name="media" class="form-control @error('media') is-invalid @enderror" required>
+                    @error('media') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 <div class="col-md-6">
                     <label class="form-label fw-bold">Texte du bouton</label>
