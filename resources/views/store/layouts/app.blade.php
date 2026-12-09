@@ -113,8 +113,14 @@
         }
     </style>
 
-    <!-- Google Analytics -->
-    @googleAnalytics('G-69XN58L6CY')
+    <!-- Google tag (gtag.js) - CODE MANUEL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-69XN58L6CY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-69XN58L6CY');
+    </script>
 </head>
 <body>
     <div class="d-flex flex-column min-vh-100">
