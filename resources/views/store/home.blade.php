@@ -20,7 +20,7 @@
                     <!-- object-position: center 60% permet de descendre le cadrage pour voir les visages -->
                     <img src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" 
                          class="d-block w-100" 
-                         style="height: 400px; object-fit: cover; object-position: center 60%;" 
+                         style="height: 400px; object-fit: cover; object-position: center 50%;" 
                          alt="{{ $slide->title }}">
                 @endif
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100 caption-container" style="background: rgba(0,0,0,0.45); top: 0; left: 0; right: 0; bottom: 0;">
