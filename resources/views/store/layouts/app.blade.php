@@ -112,6 +112,9 @@
             }
         }
     </style>
+
+    <!-- Google Analytics -->
+    @googleAnalytics('G-TBFRMLSCKP')
 </head>
 <body>
     <div class="d-flex flex-column min-vh-100">
