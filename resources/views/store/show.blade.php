@@ -12,11 +12,9 @@
         <!-- GALERIE D'IMAGES AVEC SLIDER AUTOMATIQUE -->
         <div class="col-md-6 mb-4">
             <div class="card border-0 shadow-sm p-3">
-                <!-- Image principale avec slider automatique -->
                 <div class="bg-light d-flex align-items-center justify-content-center mb-3 position-relative" 
                      style="height: 400px; border-radius: 10px; overflow: hidden;">
                     @php
-                        // On prépare la liste des images (image principale + galerie)
                         $allImages = [];
                         if ($product->image) {
                             $allImages[] = asset('storage/' . $product->image);
@@ -27,7 +25,6 @@
                     @endphp
                     
                     @if(count($allImages) > 0)
-                        <!-- Images du slider -->
                         @foreach($allImages as $index => $imgUrl)
                             <img src="{{ $imgUrl }}" 
                                  alt="{{ $product->name }}" 
@@ -40,7 +37,6 @@
                     @endif
                 </div>
 
-                <!-- Miniatures (Galerie) -->
                 @if(count($allImages) > 0)
                     <div class="d-flex gap-2 overflow-auto pb-2">
                         @foreach($allImages as $index => $imgUrl)
@@ -113,32 +109,37 @@
         </div>
     </div>
 
-    <!-- PRODUITS SIMILAIRES -->
+    <!-- PRODUITS SIMILAIRES (ESPACEMENT CORRIGÉ) -->
     @if($relatedProducts->count() > 0)
         <div class="mt-5 pt-5 border-top">
             <h3 class="fw-bold text-brand-black mb-4">Produits similaires</h3>
-            <div class="row g-4">
+            <div class="row g-3">
                 @foreach($relatedProducts as $related)
-                    <div class="col-6 col-md-3">
-                        <div class="card h-100 shadow-sm border-0 product-card-pro">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm product-card-pro">
                             <a href="{{ route('products.show', $related->slug) }}" class="text-decoration-none">
-                                <div class="product-image-box p-3 bg-white d-flex align-items-center justify-content-center" style="height: 180px;">
+                                <div class="product-image-box position-relative" style="height: 180px; background: #f8f9fa;">
                                     @if($related->image)
-                                        <img src="{{ asset('storage/' . $related->image) }}" alt="{{ $related->name }}" class="img-fluid" style="max-height: 100%; object-fit: contain;">
+                                        <img src="{{ asset('storage/' . $related->image) }}" alt="{{ $related->name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 10px;">
                                     @else
-                                        <i class="fas fa-image text-muted fs-1"></i>
+                                        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                                            <i class="fas fa-image fs-1 mb-2"></i>
+                                        </div>
                                     @endif
                                 </div>
                             </a>
-                            <div class="card-body p-3">
+                            <div class="card-body p-3 d-flex flex-column">
                                 <a href="{{ route('products.show', $related->slug) }}" class="text-decoration-none">
                                     <h4 class="h6 fw-bold text-dark mb-2 text-truncate">{{ $related->name }}</h4>
                                 </a>
-                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
                                     <span class="fw-bold text-brand-green">{{ number_format($related->price, 0, ',', ' ') }} F</span>
-                                    <a href="{{ route('products.show', $related->slug) }}" class="btn btn-sm bg-brand-black text-white">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
+                                    <form action="{{ route('cart.store', $related) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm bg-brand-black text-white">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -152,32 +153,26 @@
 
 @push('scripts')
 <script>
-    // Gestion du slider d'images
     let currentImageIndex = 0;
     const images = document.querySelectorAll('.slider-image');
     const totalImages = images.length;
     let slideInterval;
 
-    // Afficher la première image au chargement
     if (totalImages > 0) {
         images[0].style.opacity = '1';
         images[0].classList.add('active');
     }
 
-    // Fonction pour changer d'image (appelée par les miniatures)
     function changeImage(index) {
-        // Cacher toutes les images
         images.forEach(img => {
             img.style.opacity = '0';
             img.classList.remove('active');
         });
         
-        // Afficher l'image sélectionnée
         images[index].style.opacity = '1';
         images[index].classList.add('active');
         currentImageIndex = index;
 
-        // Mettre à jour la bordure des miniatures
         document.querySelectorAll('.thumbnail-img').forEach((thumb, i) => {
             if (i === index) {
                 thumb.style.border = '2px solid #2D6A4F';
@@ -188,32 +183,26 @@
             }
         });
 
-        // Réinitialiser l'intervalle automatique
         resetInterval();
     }
 
-    // Fonction pour passer à l'image suivante automatiquement
     function nextImage() {
         if (totalImages <= 1) return;
-        
         let nextIndex = (currentImageIndex + 1) % totalImages;
         changeImage(nextIndex);
     }
 
-    // Démarrer l'intervalle automatique (3 secondes)
     function startInterval() {
         if (totalImages > 1) {
             slideInterval = setInterval(nextImage, 3000);
         }
     }
 
-    // Réinitialiser l'intervalle (après un clic manuel)
     function resetInterval() {
         clearInterval(slideInterval);
         startInterval();
     }
 
-    // Démarrer le slider au chargement
     document.addEventListener('DOMContentLoaded', function() {
         startInterval();
     });
