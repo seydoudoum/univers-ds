@@ -7,17 +7,21 @@
 @section('og_description', 'Découvrez des milliers de produits à prix imbattables. Livraison rapide et sécurisée.')
 
 @section('content')
-<!-- CARROUSEL PRINCIPAL (HAUTEUR RÉDUITE) -->
+<!-- CARROUSEL PRINCIPAL (HAUTEUR RÉDUITE + CADRAGE AJUSTÉ) -->
 <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
     <div class="carousel-inner">
         @forelse($slides as $key => $slide)
             <div class="carousel-item {{ $key == 0 ? 'active' : '' }}" data-bs-interval="5000">
                 @if($slide->media_type == 'video')
-                    <video class="d-block w-100" autoplay muted loop style="height: 400px; object-fit: cover;">
+                    <video class="d-block w-100" autoplay muted loop style="height: 400px; object-fit: cover; object-position: center 60%;">
                         <source src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" type="video/mp4">
                     </video>
                 @else
-                    <img src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="{{ $slide->title }}">
+                    <!-- object-position: center 60% permet de descendre le cadrage pour voir les visages -->
+                    <img src="{{ Str::startsWith($slide->media_path, 'http') ? $slide->media_path : asset('storage/' . $slide->media_path) }}" 
+                         class="d-block w-100" 
+                         style="height: 400px; object-fit: cover; object-position: center 60%;" 
+                         alt="{{ $slide->title }}">
                 @endif
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100 caption-container" style="background: rgba(0,0,0,0.45); top: 0; left: 0; right: 0; bottom: 0;">
                     <h1 class="display-5 fw-bold mb-3 text-white">{{ $slide->title }}</h1>
