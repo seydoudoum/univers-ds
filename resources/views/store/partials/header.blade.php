@@ -20,7 +20,7 @@
 
         <!-- LOGO IMAGE -->
         <a href="{{ route('home') }}" class="text-decoration-none">
-            <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 50px;">
+            <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 50px; object-fit: contain;">
         </a>
 
         <nav class="d-none d-md-flex gap-4 fw-medium">
@@ -59,21 +59,21 @@
 
     <!-- Menu mobile (offcanvas) -->
     <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title fw-bold">
-                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 40px;">
-            </h5>
+        <div class="offcanvas-header border-bottom">
+            <a href="{{ route('home') }}" class="text-decoration-none">
+                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 60px; object-fit: contain;">
+            </a>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
-        <div class="offcanvas-body">
+        <div class="offcanvas-body p-4">
             <ul class="list-unstyled">
-                <li class="mb-3"><a href="{{ route('home') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Accueil</a></li>
-                <li class="mb-3"><a href="{{ route('products.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Boutique</a></li>
-                <li class="mb-3"><a href="{{ route('track.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Suivi commande</a></li>
-                <li class="mb-3"><a href="#" class="text-decoration-none text-brand-black fw-bold fs-5">Contact</a></li>
+                <li class="mb-4"><a href="{{ route('home') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Accueil</a></li>
+                <li class="mb-4"><a href="{{ route('products.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Boutique</a></li>
+                <li class="mb-4"><a href="{{ route('track.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Suivi commande</a></li>
+                <li class="mb-4"><a href="#" class="text-decoration-none text-brand-black fw-bold fs-5">Contact</a></li>
                 @auth
-                    <li class="mb-3"><a href="{{ route('account.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Mon compte</a></li>
-                    <li class="mb-3"><a href="{{ route('wishlist.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Mes favoris</a></li>
+                    <li class="mb-4"><a href="{{ route('account.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Mon compte</a></li>
+                    <li class="mb-4"><a href="{{ route('wishlist.index') }}" class="text-decoration-none text-brand-black fw-bold fs-5">Mes favoris</a></li>
                 @endauth
             </ul>
         </div>
