@@ -30,25 +30,22 @@
     
     <style>
         :root {
-            --brand-red: #DC2626; /* Rouge principal */
-            --brand-red-hover: #B91C1C; /* Rouge plus foncé */
-            --brand-black: #111111; /* Noir pour le texte */
-            --brand-light: #F8F9FA; /* Gris très clair */
-            --brand-gray: #6B7280; /* Gris pour texte secondaire */
+            --brand-red: #DC2626;
+            --brand-red-hover: #B91C1C;
+            --brand-black: #111111;
+            --brand-light: #F8F9FA;
+            --brand-gray: #6B7280;
         }
         body { background-color: var(--brand-light); color: var(--brand-black); font-family: 'Inter', sans-serif; padding-bottom: 150px; }
         
-        /* Couleurs de fond et texte */
         .bg-brand-red { background-color: var(--brand-red) !important; }
         .text-brand-red { color: var(--brand-red) !important; }
         .bg-brand-black { background-color: var(--brand-black) !important; }
         .text-brand-black { color: var(--brand-black) !important; }
         
-        /* Boutons */
         .btn-brand-red { background-color: var(--brand-red); color: white; border: none; transition: all 0.3s ease; }
         .btn-brand-red:hover { background-color: var(--brand-red-hover); color: white; transform: translateY(-2px); }
         
-        /* Hover des liens */
         .hover-text-brand-red:hover { color: var(--brand-red) !important; }
 
         /* --- ANIMATIONS GLOBALES --- */
@@ -72,7 +69,7 @@
         .category-card:hover .category-icon { transform: scale(1.2) rotate(5deg); color: var(--brand-red) !important; }
         .category-icon { transition: all 0.3s ease; }
 
-        /* --- BANNIÈRES DE CONFIANCE COMPACTES --- */
+        /* --- BANNIÈRES DE CONFIANCE --- */
         .trust-item { padding: 10px 5px; }
         .trust-item i { display: block; }
         @media (max-width: 768px) {
@@ -89,12 +86,11 @@
         .whatsapp-float { bottom: 30px; background-color: #25D366; }
         .whatsapp-float:hover { background-color: #128C7E; }
 
-        /* --- ANIMATION TEXTE CARROUSEL --- */
-        @keyframes textReveal { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
-        .carousel-caption h1, .carousel-caption p, .carousel-caption a { opacity: 0; transform: translateY(30px); }
-        .carousel-caption.animated h1 { animation: textReveal 0.8s ease-out 0.2s forwards; }
-        .carousel-caption.animated p { animation: textReveal 0.8s ease-out 0.5s forwards; }
-        .carousel-caption.animated a { animation: textReveal 0.8s ease-out 0.8s forwards; }
+        /* --- TEXTE CARROUSEL (VISIBLE EN PERMANENCE) --- */
+        .carousel-caption h1, .carousel-caption p, .carousel-caption a { 
+            opacity: 1 !important; 
+            transform: none !important; 
+        }
 
         /* --- BANNIÈRE PROMOTIONS DÉFILANTE --- */
         .promo-scroll-wrapper { overflow: hidden; position: relative; }
