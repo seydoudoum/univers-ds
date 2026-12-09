@@ -1,5 +1,6 @@
 <header class="bg-white shadow-sm sticky-top">
-    <div class="bg-brand-black text-white py-2" style="font-size: 0.8rem;">
+    <!-- Barre supérieure ROUGE -->
+    <div class="bg-brand-red text-white py-2" style="font-size: 0.8rem;">
         <div class="container d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center gap-2">
                 <i class="fas fa-map-marker-alt"></i>

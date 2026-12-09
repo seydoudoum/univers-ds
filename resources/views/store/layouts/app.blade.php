@@ -32,17 +32,17 @@
         :root {
             --brand-red: #DC2626; /* Rouge principal */
             --brand-red-hover: #B91C1C; /* Rouge plus foncé */
-            --brand-black: #111111; /* Noir */
+            --brand-black: #111111; /* Noir pour le texte */
             --brand-light: #F8F9FA; /* Gris très clair */
             --brand-gray: #6B7280; /* Gris pour texte secondaire */
         }
         body { background-color: var(--brand-light); color: var(--brand-black); font-family: 'Inter', sans-serif; padding-bottom: 150px; }
         
         /* Couleurs de fond et texte */
+        .bg-brand-red { background-color: var(--brand-red) !important; }
+        .text-brand-red { color: var(--brand-red) !important; }
         .bg-brand-black { background-color: var(--brand-black) !important; }
         .text-brand-black { color: var(--brand-black) !important; }
-        .text-brand-red { color: var(--brand-red) !important; }
-        .bg-brand-red { background-color: var(--brand-red) !important; }
         
         /* Boutons */
         .btn-brand-red { background-color: var(--brand-red); color: white; border: none; transition: all 0.3s ease; }
@@ -161,7 +161,6 @@
         var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) { return new bootstrap.Tooltip(tooltipTriggerEl) })
     </script>
     
-    <!-- PILE DE SCRIPTS POUR LES PAGES SPÉCIFIQUES -->
     @stack('scripts')
 </body>
 </html>

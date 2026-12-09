@@ -23,13 +23,13 @@
                     <h1 class="display-5 fw-bold mb-3 text-white">{{ $slide->title }}</h1>
                     <p class="lead mb-4 text-white">{{ $slide->subtitle }}</p>
                     @if($slide->button_text)
-                        <a href="{{ $slide->button_link }}" class="btn btn-brand-green btn-lg px-5 py-3 fw-bold">{{ $slide->button_text }}</a>
+                        <a href="{{ $slide->button_link }}" class="btn btn-brand-red btn-lg px-5 py-3 fw-bold">{{ $slide->button_text }}</a>
                     @endif
                 </div>
             </div>
         @empty
             <div class="carousel-item active">
-                <div class="bg-brand-black d-flex align-items-center justify-content-center" style="height: 400px;">
+                <div class="bg-brand-red d-flex align-items-center justify-content-center" style="height: 400px;">
                     <div class="text-center text-white"><h1 class="display-5 fw-bold">Bienvenue sur Univers DS</h1></div>
                 </div>
             </div>
@@ -39,13 +39,13 @@
     <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
 </div>
 
-<!-- BANNIÈRE PROMOTIONS ANIMÉE -->
+<!-- BANNIÈRE PROMOTIONS ANIMÉE (FOND ROUGE) -->
 @if($promoProducts->count() > 0)
-<section class="py-4 bg-brand-black">
+<section class="py-4 bg-brand-red">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between mb-3">
             <h3 class="fw-bold text-white mb-0"><i class="fas fa-fire text-warning me-2"></i> Promotions du Moment</h3>
-            <a href="{{ route('products.index') }}" class="text-warning fw-semibold text-decoration-none">Voir tout &rarr;</a>
+            <a href="{{ route('products.index') }}" class="text-white fw-semibold text-decoration-none">Voir tout &rarr;</a>
         </div>
         
         <div class="promo-scroll-wrapper">
@@ -63,12 +63,12 @@
                             <div class="p-3">
                                 <h6 class="fw-bold text-white mb-1 text-truncate">{{ $product->name }}</h6>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="text-warning fw-bold">{{ number_format($product->promo_price, 0, ',', ' ') }} F</span>
-                                    <small class="text-muted text-decoration-line-through">{{ number_format($product->price, 0, ',', ' ') }} F</small>
+                                    <span class="text-white fw-bold">{{ number_format($product->promo_price, 0, ',', ' ') }} F</span>
+                                    <small class="text-white-50 text-decoration-line-through">{{ number_format($product->price, 0, ',', ' ') }} F</small>
                                 </div>
                                 <form action="{{ route('cart.store', $product) }}" method="POST" class="mt-2">
                                     @csrf
-                                    <button type="submit" class="btn btn-sm btn-warning w-100 fw-bold">
+                                    <button type="submit" class="btn btn-sm btn-dark w-100 fw-bold">
                                         <i class="fas fa-cart-plus me-1"></i> Ajouter
                                     </button>
                                 </form>
@@ -82,29 +82,37 @@
 </section>
 @endif
 
-<!-- BANNIÈRES DE CONFIANCE (FORCÉE EN LIGNE - 4 COLONNES) -->
-<section class="py-2 bg-white border-bottom">
+<!-- BANNIÈRES DE CONFIANCE -->
+<section class="py-3 bg-white border-bottom">
     <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 5px;">
-            <div style="flex: 1; text-align: center;">
-                <i class="fas fa-truck text-brand-green" style="font-size: 1.3rem;"></i>
-                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Livraison</div>
-                <div style="font-size: 0.55rem; color: #666;">Partout au Mali</div>
+        <div class="row text-center g-2">
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-truck text-brand-red fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Livraison Rapide</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">Partout au Mali</small>
+                </div>
             </div>
-            <div style="flex: 1; text-align: center;">
-                <i class="fas fa-shield-alt text-brand-green" style="font-size: 1.3rem;"></i>
-                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Paiement</div>
-                <div style="font-size: 0.55rem; color: #666;">Sécurisé</div>
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt text-brand-red fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Paiement Sécurisé</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">À la livraison ou mobile</small>
+                </div>
             </div>
-            <div style="flex: 1; text-align: center;">
-                <i class="fas fa-headset text-brand-green" style="font-size: 1.3rem;"></i>
-                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Support</div>
-                <div style="font-size: 0.55rem; color: #666;">7j/7</div>
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-headset text-brand-red fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Support 7j/7</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">Téléphone et WhatsApp</small>
+                </div>
             </div>
-            <div style="flex: 1; text-align: center;">
-                <i class="fas fa-undo text-brand-green" style="font-size: 1.3rem;"></i>
-                <div style="font-size: 0.65rem; font-weight: bold; margin-top: 3px;">Remboursé</div>
-                <div style="font-size: 0.55rem; color: #666;">Sous 7 jours</div>
+            <div class="col-6 col-md-3">
+                <div class="trust-item">
+                    <i class="fas fa-undo text-brand-red fs-4 mb-1"></i>
+                    <h6 class="fw-bold mb-0 small">Satisfait ou Remboursé</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">Sous 7 jours</small>
+                </div>
             </div>
         </div>
     </div>
@@ -115,7 +123,7 @@
     <div class="container">
         <div class="d-flex align-items-center gap-2 mb-4">
             <h2 class="fw-bold text-brand-black mb-0">Catégories Populaires</h2>
-            <div class="bg-brand-green rounded" style="width: 50px; height: 4px;"></div>
+            <div class="bg-brand-red rounded" style="width: 50px; height: 4px;"></div>
         </div>
         <div class="row g-3">
             @forelse($categories as $category)
@@ -148,9 +156,9 @@
         <div class="d-flex align-items-center justify-content-between mb-4">
             <div class="d-flex align-items-center gap-2">
                 <h2 class="fw-bold text-brand-black mb-0">Nouveautés</h2>
-                <div class="bg-brand-green rounded" style="width: 50px; height: 4px;"></div>
+                <div class="bg-brand-red rounded" style="width: 50px; height: 4px;"></div>
             </div>
-            <a href="{{ route('products.index') }}" class="text-brand-green fw-semibold text-decoration-none">Voir tout &rarr;</a>
+            <a href="{{ route('products.index') }}" class="text-brand-red fw-semibold text-decoration-none">Voir tout &rarr;</a>
         </div>
         <div class="row g-4">
             @forelse($products as $product)
@@ -177,7 +185,7 @@
                                 <small class="text-muted">({{ $product->sales_count ?? '120' }})</small>
                             </div>
                             <div class="mt-auto d-flex justify-content-between align-items-center">
-                                <span class="fs-5 fw-bold text-brand-green">{{ number_format($product->price, 0, ',', ' ') }} F</span>
+                                <span class="fs-5 fw-bold text-brand-red">{{ number_format($product->price, 0, ',', ' ') }} F</span>
                                 <form action="{{ route('cart.store', $product) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="btn btn-dark rounded-circle p-2 btn-cart-anim" style="width: 40px; height: 40px;">
@@ -201,9 +209,9 @@
         <div class="d-flex align-items-center justify-content-between mb-4">
             <div class="d-flex align-items-center gap-2">
                 <h2 class="fw-bold text-brand-black mb-0">Meilleures Ventes</h2>
-                <div class="bg-brand-green rounded" style="width: 50px; height: 4px;"></div>
+                <div class="bg-brand-red rounded" style="width: 50px; height: 4px;"></div>
             </div>
-            <a href="{{ route('products.index', ['sort' => 'sales']) }}" class="text-brand-green fw-semibold text-decoration-none">Voir tout &rarr;</a>
+            <a href="{{ route('products.index', ['sort' => 'sales']) }}" class="text-brand-red fw-semibold text-decoration-none">Voir tout &rarr;</a>
         </div>
         <div class="row g-4">
             @forelse($popularProducts as $product)
@@ -226,7 +234,7 @@
                                 <h3 class="h6 fw-bold text-dark mb-2 text-truncate">{{ $product->name }}</h3>
                             </a>
                             <div class="mt-auto d-flex justify-content-between align-items-center">
-                                <span class="fs-5 fw-bold text-brand-green">{{ number_format($product->price, 0, ',', ' ') }} F</span>
+                                <span class="fs-5 fw-bold text-brand-red">{{ number_format($product->price, 0, ',', ' ') }} F</span>
                                 <form action="{{ route('cart.store', $product) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="btn btn-dark rounded-circle p-2 btn-cart-anim" style="width: 40px; height: 40px;">
