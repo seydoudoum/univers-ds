@@ -114,7 +114,7 @@
     </style>
 
     <!-- Google Analytics -->
-    @googleAnalytics('G-TBFRMLSCKP')
+    @googleAnalytics('G-69XN58L6CY')
 </head>
 <body>
     <div class="d-flex flex-column min-vh-100">
