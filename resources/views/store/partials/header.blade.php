@@ -18,9 +18,9 @@
             <i class="fas fa-bars fs-4"></i>
         </button>
 
-        <!-- LOGO IMAGE -->
+        <!-- LOGO IMAGE AGRANDI -->
         <a href="{{ route('home') }}" class="text-decoration-none">
-            <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 50px; object-fit: contain;">
+            <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 65px; object-fit: contain;">
         </a>
 
         <nav class="d-none d-md-flex gap-4 fw-medium">
@@ -57,11 +57,11 @@
         </div>
     </div>
 
-    <!-- Menu mobile (offcanvas) PROFESSIONNEL -->
+    <!-- Menu mobile (offcanvas) -->
     <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" style="width: 300px;">
         <div class="offcanvas-header border-bottom bg-light">
             <a href="{{ route('home') }}" class="text-decoration-none">
-                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 50px; object-fit: contain;">
+                <img src="{{ asset('images/logo-univers-ds.png') }}" alt="Univers DS" style="height: 55px; object-fit: contain;">
             </a>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
