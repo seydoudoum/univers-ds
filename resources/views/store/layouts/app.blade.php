@@ -30,19 +30,27 @@
     
     <style>
         :root {
-            --brand-black: #2D6A4F;
-            --brand-green: #111111;
-            --brand-green-hover: #000000;
-            --brand-light: #F4F7F6;
+            --brand-red: #DC2626; /* Rouge principal */
+            --brand-red-hover: #B91C1C; /* Rouge plus foncé */
+            --brand-black: #111111; /* Noir */
+            --brand-light: #F8F9FA; /* Gris très clair */
+            --brand-gray: #6B7280; /* Gris pour texte secondaire */
         }
-        body { background-color: var(--brand-light); color: #111; font-family: 'Inter', sans-serif; padding-bottom: 150px; }
+        body { background-color: var(--brand-light); color: var(--brand-black); font-family: 'Inter', sans-serif; padding-bottom: 150px; }
+        
+        /* Couleurs de fond et texte */
         .bg-brand-black { background-color: var(--brand-black) !important; }
         .text-brand-black { color: var(--brand-black) !important; }
-        .text-brand-green { color: var(--brand-green) !important; }
-        .bg-brand-green { background-color: var(--brand-green) !important; }
-        .btn-brand-green { background-color: var(--brand-green); color: white; border: none; transition: all 0.3s ease; }
-        .btn-brand-green:hover { background-color: var(--brand-green-hover); color: white; transform: translateY(-2px); }
+        .text-brand-red { color: var(--brand-red) !important; }
+        .bg-brand-red { background-color: var(--brand-red) !important; }
         
+        /* Boutons */
+        .btn-brand-red { background-color: var(--brand-red); color: white; border: none; transition: all 0.3s ease; }
+        .btn-brand-red:hover { background-color: var(--brand-red-hover); color: white; transform: translateY(-2px); }
+        
+        /* Hover des liens */
+        .hover-text-brand-red:hover { color: var(--brand-red) !important; }
+
         /* --- ANIMATIONS GLOBALES --- */
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
@@ -60,33 +68,23 @@
 
         /* --- CATÉGORIES --- */
         .category-card { transition: all 0.3s ease; cursor: pointer; border: 1px solid #eaeaea; border-radius: 12px; }
-        .category-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(45, 106, 79, 0.15) !important; border-color: var(--brand-black) !important; }
-        .category-card:hover .category-icon { transform: scale(1.2) rotate(5deg); color: var(--brand-black) !important; }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(220, 38, 38, 0.15) !important; border-color: var(--brand-red) !important; }
+        .category-card:hover .category-icon { transform: scale(1.2) rotate(5deg); color: var(--brand-red) !important; }
         .category-icon { transition: all 0.3s ease; }
 
         /* --- BANNIÈRES DE CONFIANCE COMPACTES --- */
-        .trust-item {
-            padding: 10px 5px;
-        }
-        .trust-item i {
-            display: block;
-        }
+        .trust-item { padding: 10px 5px; }
+        .trust-item i { display: block; }
         @media (max-width: 768px) {
-            .trust-item h6 {
-                font-size: 0.75rem !important;
-            }
-            .trust-item small {
-                font-size: 0.65rem !important;
-            }
-            .trust-item i {
-                font-size: 1.5rem !important;
-            }
+            .trust-item h6 { font-size: 0.75rem !important; }
+            .trust-item small { font-size: 0.65rem !important; }
+            .trust-item i { font-size: 1.5rem !important; }
         }
 
         /* --- BOUTONS FLOTTANTS --- */
         .float-btn { position: fixed; width: 60px; height: 60px; right: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #FFF; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none; transition: all 0.3s ease; }
         .float-btn:hover { color: #FFF; transform: scale(1.1); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
-        .call-float { bottom: 110px; background-color: var(--brand-green); }
+        .call-float { bottom: 110px; background-color: var(--brand-black); }
         .call-float:hover { background-color: #000; }
         .whatsapp-float { bottom: 30px; background-color: #25D366; }
         .whatsapp-float:hover { background-color: #128C7E; }
@@ -102,8 +100,8 @@
         .promo-scroll-wrapper { overflow: hidden; position: relative; }
         .promo-scroll-track { display: flex; gap: 15px; animation: scrollPromos 30s linear infinite; width: max-content; }
         .promo-scroll-track:hover { animation-play-state: paused; }
-        .promo-card { min-width: 220px; max-width: 220px; background: #1a1a1a; border-radius: 12px; overflow: hidden; border: 1px solid #333; transition: transform 0.3s ease; }
-        .promo-card:hover { transform: scale(1.05); border-color: var(--brand-black); }
+        .promo-card { min-width: 220px; max-width: 220px; background: #111; border-radius: 12px; overflow: hidden; border: 1px solid #333; transition: transform 0.3s ease; }
+        .promo-card:hover { transform: scale(1.05); border-color: var(--brand-red); }
         .promo-image { height: 150px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .promo-image img { width: 100%; height: 100%; object-fit: cover; }
         @keyframes scrollPromos { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -132,7 +130,7 @@
         }
     </style>
 
-    <!-- Google tag (gtag.js) - CODE MANUEL -->
+    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1N6FFMKEP0"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -163,7 +161,7 @@
         var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) { return new bootstrap.Tooltip(tooltipTriggerEl) })
     </script>
     
-    <!-- PILE DE SCRIPTS POUR LES PAGES SPÉCIFIQUES (ex: slider produit) -->
+    <!-- PILE DE SCRIPTS POUR LES PAGES SPÉCIFIQUES -->
     @stack('scripts')
 </body>
 </html>
